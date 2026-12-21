@@ -1,0 +1,17 @@
+Drop mssql-python from install_requires.
+
+mssql-python is only imported when a connection sets
+OPTIONS = {"python_driver": "mssql_python"}; the default driver is pyodbc.
+mssql-python is not available on conda-forge (it requires the proprietary
+Microsoft ODBC Driver 18 binaries), so make it optional.
+
+--- a/setup.py
++++ b/setup.py
+@@ -44,7 +44,6 @@
+     python_requires='>=3.10',
+     install_requires=[
+         'django>=5.2,<6.2',
+-        'mssql-python>=1.15.0',
+         'pyodbc>=3.0',
+         # zoneinfo needs an IANA tz database at runtime, and the system one
+         # is not guaranteed: Windows ships without it, and minimal Linux
