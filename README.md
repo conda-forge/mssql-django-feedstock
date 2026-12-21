@@ -188,5 +188,6 @@ Feedstock Maintainers
 =====================
 
 * [@cshaley](https://github.com/cshaley/)
+* [@jsmolic](https://github.com/jsmolic/)
 * [@rxm7706](https://github.com/rxm7706/)
 
