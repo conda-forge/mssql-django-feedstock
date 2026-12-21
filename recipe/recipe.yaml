@@ -10,6 +10,10 @@ package:
 source:
   url: https://files.pythonhosted.org/packages/source/m/mssql-django/mssql_django-${{ version }}.tar.gz
   sha256: c4eef774120d16ae291533e9100bb5be6cc35aef1713d7e79a7fe50b328bce64
+  patches:
+    # mssql-python is not on conda-forge and is only needed for the optional
+    # OPTIONS = {"python_driver": "mssql_python"} driver; pyodbc is the default.
+    - 0001-make-mssql-python-optional.patch
 
 build:
   noarch: python
@@ -24,7 +28,6 @@ requirements:
   run:
     - python >=${{ python_min }}
     - django >=5.2,<6.2
-    - mssql-python >=1.15.0
     - pyodbc >=3.0
     - python-tzdata
 
